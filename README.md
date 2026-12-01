@@ -8,7 +8,7 @@
 
 **팀 프로젝트에서 고친 적재 문제.** 한 번에 예보 8만 행 이상을 SQL 한 문장에 넣으려다 Trino의 쿼리 크기 제한에 걸렸습니다. 7월 3일부터 7일까지 정기 작업이 20번 실패했습니다. 예보는 나눠 읽고, 같은 실행에서 저장한 행을 지우고 새 행을 넣는 작업은 PyIceberg 트랜잭션 하나로 묶었습니다. 중간에 끊겨도 일부만 바뀐 상태가 남지 않습니다. 7월 8일 이후 팀이 확인한 실행에서는 같은 오류가 다시 나오지 않았습니다. [적재 변경 PR #178](https://github.com/ASAC-DE-bigkk/ASAC-DAG/pull/178) · [팀 설계 기록](https://github.com/ASAC-DE-bigkk/ASK-Seoul/blob/ba162272133c416da36ab4d07d35e25ffbff0c6e/engineering-decision-log.md)
 
-교통 돌발 정보는 5분마다 수집할 때 dbt 변환 전체가 돌고 있었습니다. 팀에서는 수집 주기를 유지하고 변환만 한 시간에 한 번으로 바꿨습니다. 이때 하루 288회에서 24회로 줄어든 것은 dbt 실행 횟수입니다. [팀 실행 기록](https://jungseongheon.org/portfolio/#ask-seoul)
+교통 돌발 정보는 5분마다 수집할 때 dbt 변환 전체가 돌고 있었습니다. 팀 프로젝트에서 제가 맡은 교통 파이프라인이어서, 수집 주기는 그대로 두고 변환만 한 시간에 한 번으로 분리했습니다. 이때 하루 288회에서 24회로 줄어든 것은 dbt 실행 횟수입니다. [변환 주기를 분리한 커밋](https://github.com/ASAC-DE-bigkk/ASAC-DAG/commit/dd7806a8c6d74cec8a14148de6bb758219c85d7e) · [팀 저장소의 교통 파이프라인 커밋 이력](https://github.com/ASAC-DE-bigkk/ASAC-DAG/commits/main/domains/traffic?author=masondev1024) · [팀 실행 기록](https://jungseongheon.org/portfolio/#ask-seoul)
 
 **개인 후속 작업.** 날씨 쪽에서는 빠진 예보를 보충하는 일 외에도, 어제 발표한 예보가 실제 관측값과 얼마나 달랐는지 확인하는 기능을 만들었습니다. 외부에서 장소별 기상 위험 시간대를 조회할 수 있도록 K-Skill에도 조회 기능 하나를 기여했습니다. [품질 평가 설계](docs/architecture/weather-forecast-quality.md) · [K-Skill 기여 PR #552](https://github.com/NomaDamas/k-skill/pull/552) · [ASK Seoul 팀 서비스](https://ask-seoul.kr/)
 
