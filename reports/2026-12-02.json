@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "collection": {
+      "raw_objects": 367,
+      "reason_code": "raw_objects_present",
+      "status": "pass"
+    },
+    "duplicates": {
+      "duplicate_references": 0,
+      "reason_code": "manifest_references_unique",
+      "status": "pass"
+    },
+    "freshness": {
+      "latest_collected_at": "2026-12-02T05:28:07+00:00",
+      "latest_issue_at": "2026-12-02T02:00:00+00:00",
+      "measured_grids": 80,
+      "missing_grids": 0,
+      "reason_code": "source_issue_stale",
+      "stale_grids": 80,
+      "status": "fail"
+    },
+    "missing": {
+      "expected_slots": 640,
+      "missing_slots": 560,
+      "observed_slots": 80,
+      "reason_code": "contract_slots_missing",
+      "scheduled_population_verified": false,
+      "status": "fail"
+    }
+  },
+  "contract": {
+    "coverage_basis": "configured_forecast_contract",
+    "duplicate_basis": "manifest_object_references",
+    "freshness_error_minutes": 360,
+    "grid_count": 80,
+    "issue_cycle_count": 8,
+    "source": "kma_vilage_fcst"
+  },
+  "evaluation_as_of": "2026-12-02T21:38:56.811688+00:00",
+  "evidence": {
+    "accepted_manifests": 2,
+    "invalid_manifests": 0,
+    "listed_objects": 369,
+    "manifest_count": 2,
+    "unverified_raw_objects": 127,
+    "verified_raw_objects": 240
+  },
+  "measurement_window": {
+    "load_date_end_kst": "2026-12-03",
+    "load_date_start_kst": "2026-12-02"
+  },
+  "report_date_kst": "2026-12-02",
+  "schema_version": "weather-raw-quality/v1",
+  "source_revision": "40fee84e61f3d468141afae5c204d44103a1203a",
+  "status": "fail"
+}
